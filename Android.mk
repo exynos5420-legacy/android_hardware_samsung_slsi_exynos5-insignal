@@ -23,16 +23,18 @@ exynos5_dirs := \
 	libion_exynos \
 	libgscaler \
 	libswconverter \
-	libhwcService \
 	libkeymaster \
 	libsecurepath
 
+# HWC 1.x modules need JB 4.2+ (SDK 17); ICS uses exynos5420/libhwc_ics
+ifeq ($(filter 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16,$(PLATFORM_SDK_VERSION)),)
 ifeq ($(BOARD_TV_PRIMARY), true)
 exynos5_dirs += \
        libhwc_tvprimary
 else
 exynos5_dirs += \
        libhwc
+endif
 endif
 
 ifeq ($(BOARD_USES_SCALER), true)
