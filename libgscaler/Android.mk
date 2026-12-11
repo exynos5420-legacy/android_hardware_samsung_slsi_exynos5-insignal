@@ -22,6 +22,11 @@ LOCAL_SHARED_LIBRARIES := liblog libutils libcutils libexynosutils libexynosv4l2
 
 # to talk to secure side
 LOCAL_SHARED_LIBRARIES += libMcClient
+
+# ICS has no LOCAL_EXPORT_C_INCLUDE_DIRS: libMcClient's public headers
+LOCAL_C_INCLUDES += \
+	$(TOP)/hardware/samsung_slsi/$(TARGET_SOC)/mobicore/common/MobiCore/inc \
+	$(TOP)/hardware/samsung_slsi/$(TARGET_SOC)/mobicore/daemon/ClientLib/public
 LOCAL_STATIC_LIBRARIES := libsecurepath
 
 ifeq ($(BOARD_USES_ONLY_GSC0_GSC1),true)

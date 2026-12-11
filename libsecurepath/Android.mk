@@ -35,6 +35,11 @@ LOCAL_C_INCLUDES += \
 
 LOCAL_SHARED_LIBRARIES += libMcClient
 
+# ICS has no LOCAL_EXPORT_C_INCLUDE_DIRS: libMcClient's public headers
+LOCAL_C_INCLUDES += \
+	$(TOP)/hardware/samsung_slsi/$(TARGET_SOC)/mobicore/common/MobiCore/inc \
+	$(TOP)/hardware/samsung_slsi/$(TARGET_SOC)/mobicore/daemon/ClientLib/public
+
 include hardware/samsung_slsi/$(TARGET_SOC)/mobicore/common/LogWrapper/Android.mk
 
 include $(BUILD_STATIC_LIBRARY)
