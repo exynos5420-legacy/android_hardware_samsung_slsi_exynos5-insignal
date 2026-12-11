@@ -30,7 +30,11 @@ LOCAL_ADDITIONAL_DEPENDENCIES += \
 ifeq ($(BOARD_USE_KHRONOS_OMX_HEADER), true)
 LOCAL_C_INCLUDES += $(TOP)/hardware/samsung_slsi/openmax/include/khronos
 else
+ifeq ($(PLATFORM_VERSION),4.0.4)
+LOCAL_C_INCLUDES += $(TOP)/frameworks/base/include/media/stagefright/openmax
+else
 LOCAL_C_INCLUDES += $(TOP)/frameworks/native/include/media/openmax
+endif
 endif
 
 LOCAL_MODULE := libExynosVideoApi
